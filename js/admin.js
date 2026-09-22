@@ -4113,6 +4113,9 @@ function dibujarReservaPDF(
 // =========================================================
 // DESCARGAR PDF
 // =========================================================
+// =========================================================
+// DESCARGAR PDF
+// =========================================================
 
 async function descargarTablaPDF() {
 
@@ -4150,6 +4153,7 @@ async function descargarTablaPDF() {
         });
 
 
+
     // =====================================================
     // FECHAS
     // =====================================================
@@ -4163,6 +4167,7 @@ async function descargarTablaPDF() {
             lunes,
             4
         );
+
 
 
     // =====================================================
@@ -4187,13 +4192,16 @@ async function descargarTablaPDF() {
                 rutaLogo
             );
 
+
     } catch (error) {
 
         console.error(
             "No se pudo cargar el logo:",
             error
         );
+
     }
+
 
 
     // =====================================================
@@ -4215,6 +4223,11 @@ async function descargarTablaPDF() {
     const margenDerecho =
         8;
 
+
+    /*
+     * MANTENEMOS EL MARGEN INFERIOR
+     * ORIGINAL DE 20 mm.
+     */
 
     const margenInferior =
         20;
@@ -4254,6 +4267,7 @@ async function descargarTablaPDF() {
         2;
 
 
+
     // =====================================================
     // ENCABEZADO PRIMERA PÁGINA
     // =====================================================
@@ -4263,17 +4277,12 @@ async function descargarTablaPDF() {
         if (logoCeta) {
 
             doc.addImage(
-
                 logoCeta,
-
                 "PNG",
-
                 8,
                 5,
-
                 18,
                 18
-
             );
 
         }
@@ -4291,18 +4300,13 @@ async function descargarTablaPDF() {
 
 
         doc.text(
-
             "SISTEMA DE RESERVA DE MAQUETAS",
-
             anchoPagina / 2,
-
             10,
-
             {
                 align:
                     "center"
             }
-
         );
 
 
@@ -4312,18 +4316,13 @@ async function descargarTablaPDF() {
 
 
         doc.text(
-
             "REGISTRO SEMANAL DE RESERVAS",
-
             anchoPagina / 2,
-
             16,
-
             {
                 align:
                     "center"
             }
-
         );
 
 
@@ -4339,46 +4338,37 @@ async function descargarTablaPDF() {
 
 
         doc.text(
-
             `Semana: ${formatearFechaAdmin(
                 lunes
             )} al ${formatearFechaAdmin(
                 viernes
             )}`,
-
             anchoPagina / 2,
-
             22,
-
             {
                 align:
                     "center"
             }
-
         );
 
 
         doc.line(
-
             margenIzquierdo,
-
             26,
-
             anchoPagina -
-            margenDerecho,
-
+                margenDerecho,
             26
-
         );
 
 
         return 31;
+
     }
 
 
+
     // =====================================================
-    // ENCABEZADO PÁGINAS POSTERIORES
-    // SOLO FECHA
+    // ENCABEZADO DE CONTINUACIÓN
     // =====================================================
 
     function encabezadoPaginaContinuacion() {
@@ -4395,57 +4385,49 @@ async function descargarTablaPDF() {
 
 
         doc.text(
-
             `Semana: ${formatearFechaAdmin(
                 lunes
             )} al ${formatearFechaAdmin(
                 viernes
             )}`,
-
             anchoPagina / 2,
-
             10,
-
             {
                 align:
                     "center"
             }
-
         );
 
 
         doc.line(
-
             margenIzquierdo,
-
             14,
-
             anchoPagina -
-            margenDerecho,
-
+                margenDerecho,
             14
-
         );
 
 
         return 19;
+
     }
+
 
 
     // =====================================================
     // ENCABEZADO DE TABLA
     // =====================================================
 
-    function dibujarEncabezadoTabla(y) {
+    function dibujarEncabezadoTabla(
+        y
+    ) {
 
         const dias = [
-
             "LUNES",
             "MARTES",
             "MIÉRCOLES",
             "JUEVES",
             "VIERNES"
-
         ];
 
 
@@ -4492,33 +4474,22 @@ async function descargarTablaPDF() {
         // =================================================
 
         doc.rect(
-
             margenIzquierdo,
-
             y,
-
             anchoHorario,
-
             altoCabeceraTabla
-
         );
 
 
         doc.text(
-
             "HORARIO",
-
             margenIzquierdo +
-            anchoHorario / 2,
-
-            y +
-            7.5,
-
+                anchoHorario / 2,
+            y + 7.5,
             {
                 align:
                     "center"
             }
-
         );
 
 
@@ -4533,7 +4504,6 @@ async function descargarTablaPDF() {
             ) => {
 
                 const x =
-
                     margenIzquierdo +
                     anchoHorario +
                     indice *
@@ -4541,33 +4511,22 @@ async function descargarTablaPDF() {
 
 
                 doc.rect(
-
                     x,
-
                     y,
-
                     anchoDia,
-
                     altoCabeceraTabla
-
                 );
 
 
                 doc.text(
-
                     dia,
-
                     x +
-                    anchoDia / 2,
-
-                    y +
-                    5,
-
+                        anchoDia / 2,
+                    y + 5,
                     {
                         align:
                             "center"
                     }
-
                 );
 
 
@@ -4578,22 +4537,16 @@ async function descargarTablaPDF() {
 
 
                 doc.text(
-
                     formatearFechaAdmin(
                         fechas[indice]
                     ),
-
                     x +
-                    anchoDia / 2,
-
-                    y +
-                    9.5,
-
+                        anchoDia / 2,
+                    y + 9.5,
                     {
                         align:
                             "center"
                     }
-
                 );
 
 
@@ -4610,7 +4563,9 @@ async function descargarTablaPDF() {
             y +
             altoCabeceraTabla
         );
+
     }
+
 
 
     // =====================================================
@@ -4625,18 +4580,20 @@ async function descargarTablaPDF() {
         );
 
 
-        let y =
+        let nuevoY =
             encabezadoPaginaContinuacion();
 
 
-        y =
+        nuevoY =
             dibujarEncabezadoTabla(
-                y
+                nuevoY
             );
 
 
-        return y;
+        return nuevoY;
+
     }
+
 
 
     // =====================================================
@@ -4656,77 +4613,372 @@ async function descargarTablaPDF() {
                 reserva =>
 
                     reserva.estado !==
-                        "cancelada" &&
+                        "cancelada"
+
+                    &&
 
                     reserva.fecha ===
-                        fecha &&
+                        fecha
+
+                    &&
 
                     reserva.horario ===
                         horario
+
             );
 
     }
 
 
+
     // =====================================================
-    // ALTURA NECESARIA POR DÍA
+    // CALCULAR ALTURA DE UNA RESERVA
+    //
+    // IMPORTANTE:
+    // 9.3 pt = un punto más que los 8.3 originales.
     // =====================================================
 
-    function calcularAlturaCelda(
-        reservas
+    function alturaReserva(
+        reserva
     ) {
 
-        if (
-            reservas.length ===
-            0
-        ) {
-
-            return 18;
-        }
+        const anchoReserva =
+            anchoDia -
+            paddingCelda * 2;
 
 
-        let altura =
-            paddingCelda;
+        const datos =
+            crearContenidoReservaPDF(
+                reserva
+            );
 
 
-        reservas.forEach(
-            (
-                reserva,
-                indice
-            ) => {
-
-                altura +=
-                    calcularAlturaReservaPDF(
-
-                        doc,
-
-                        reserva,
-
-                        anchoDia -
-                        paddingCelda * 2
-
-                    );
+        const padding =
+            2.2;
 
 
-                if (
-                    indice <
-                    reservas.length - 1
-                ) {
+        const anchoTexto =
+            anchoReserva -
+            padding * 2;
 
-                    altura +=
-                        espacioEntreReservas;
-                }
 
-            }
+        const interlineado =
+            3.8;
+
+
+        /*
+         * Usamos 9.3 para que el
+         * cálculo corresponda al
+         * tamaño real de impresión.
+         */
+
+        doc.setFontSize(
+            9.3
         );
 
 
-        altura +=
-            paddingCelda;
+        let lineas =
+            0;
 
 
-        return altura;
+        lineas +=
+            contarLineasCampoPDF(
+                doc,
+                "Docente: ",
+                datos.docente,
+                anchoTexto
+            );
+
+
+        lineas +=
+            contarLineasCampoPDF(
+                doc,
+                "Grupo: ",
+                datos.grupo,
+                anchoTexto
+            );
+
+
+        // Maqueta / Maquetas
+
+        lineas +=
+            1;
+
+
+        if (
+            datos.nombresMaquetas.length
+        ) {
+
+            datos.nombresMaquetas.forEach(
+                nombre => {
+
+                    lineas +=
+                        doc.splitTextToSize(
+                            String(nombre),
+                            anchoTexto
+                        ).length;
+
+                }
+            );
+
+        } else {
+
+            lineas +=
+                1;
+
+        }
+
+
+        lineas +=
+            contarLineasCampoPDF(
+                doc,
+                "Área: ",
+                datos.area,
+                anchoTexto
+            );
+
+
+        lineas +=
+            contarLineasCampoPDF(
+                doc,
+                "Tema: ",
+                datos.tema,
+                anchoTexto
+            );
+
+
+        return (
+            lineas *
+            interlineado +
+            5
+        );
+
     }
+
+
+
+    // =====================================================
+    // DIBUJAR RESERVA
+    //
+    // Esta función es independiente de la antigua
+    // dibujarReservaPDF para controlar el tamaño 9.3.
+    // =====================================================
+
+    function dibujarReserva(
+        reserva,
+        x,
+        y,
+        ancho,
+        alto
+    ) {
+
+        const datos =
+            crearContenidoReservaPDF(
+                reserva
+            );
+
+
+        const padding =
+            2.2;
+
+
+        const anchoTexto =
+            ancho -
+            padding * 2;
+
+
+        const interlineado =
+            3.8;
+
+
+        // =================================================
+        // RECUADRO
+        // =================================================
+
+        doc.setDrawColor(
+            160
+        );
+
+
+        doc.setLineWidth(
+            0.2
+        );
+
+
+        doc.roundedRect(
+            x,
+            y,
+            ancho,
+            alto,
+            1,
+            1
+        );
+
+
+        let cursorY =
+            y + 4;
+
+
+        const textoX =
+            x +
+            padding;
+
+
+        // =================================================
+        // TAMAÑO DE LETRA
+        // =================================================
+
+        doc.setFontSize(
+            9.3
+        );
+
+
+        // =================================================
+        // DOCENTE
+        // =================================================
+
+        cursorY =
+            dibujarCampoPDF(
+                doc,
+                "Docente: ",
+                datos.docente,
+                textoX,
+                cursorY,
+                anchoTexto,
+                interlineado
+            );
+
+
+        // =================================================
+        // GRUPO
+        // =================================================
+
+        cursorY =
+            dibujarCampoPDF(
+                doc,
+                "Grupo: ",
+                datos.grupo,
+                textoX,
+                cursorY,
+                anchoTexto,
+                interlineado
+            );
+
+
+        // =================================================
+        // MAQUETAS
+        // =================================================
+
+        doc.setFont(
+            "helvetica",
+            "bold"
+        );
+
+
+        doc.setFontSize(
+            9.3
+        );
+
+
+        doc.text(
+            datos.nombresMaquetas.length > 1
+                ? "Maquetas:"
+                : "Maqueta:",
+            textoX,
+            cursorY
+        );
+
+
+        cursorY +=
+            interlineado;
+
+
+        doc.setFont(
+            "helvetica",
+            "normal"
+        );
+
+
+        if (
+            datos.nombresMaquetas.length
+        ) {
+
+            datos.nombresMaquetas.forEach(
+                nombre => {
+
+                    const lineas =
+                        doc.splitTextToSize(
+                            String(nombre),
+                            anchoTexto
+                        );
+
+
+                    lineas.forEach(
+                        linea => {
+
+                            doc.text(
+                                linea,
+                                textoX,
+                                cursorY
+                            );
+
+
+                            cursorY +=
+                                interlineado;
+
+                        }
+                    );
+
+                }
+            );
+
+        } else {
+
+            doc.text(
+                "-",
+                textoX,
+                cursorY
+            );
+
+
+            cursorY +=
+                interlineado;
+
+        }
+
+
+        // =================================================
+        // ÁREA
+        // =================================================
+
+        cursorY =
+            dibujarCampoPDF(
+                doc,
+                "Área: ",
+                datos.area,
+                textoX,
+                cursorY,
+                anchoTexto,
+                interlineado
+            );
+
+
+        // =================================================
+        // TEMA
+        // =================================================
+
+        dibujarCampoPDF(
+            doc,
+            "Tema: ",
+            datos.tema,
+            textoX,
+            cursorY,
+            anchoTexto,
+            interlineado
+        );
+
+    }
+
 
 
     // =====================================================
@@ -4741,6 +4993,7 @@ async function descargarTablaPDF() {
         dibujarEncabezadoTabla(
             y
         );
+
 
 
     // =====================================================
@@ -4758,8 +5011,15 @@ async function descargarTablaPDF() {
     ];
 
 
+
     // =====================================================
-    // RECORRER TURNOS
+    // PROCESAR TURNOS
+    //
+    // MUY IMPORTANTE:
+    //
+    // 1. MAÑANA SE TERMINA COMPLETAMENTE.
+    // 2. DESPUÉS COMIENZA TARDE.
+    // 3. DESPUÉS COMIENZA NOCHE.
     // =====================================================
 
     for (
@@ -4774,11 +5034,12 @@ async function descargarTablaPDF() {
             ];
 
 
+
         // =================================================
-        // OBTENER LAS 5 CELDAS DE LA FILA
+        // CARGAR RESERVAS DE LOS 5 DÍAS
         // =================================================
 
-        const reservasPorDia =
+        const reservasPendientes =
             [];
 
 
@@ -4790,16 +5051,14 @@ async function descargarTablaPDF() {
 
             const fecha =
                 fechaLocalISOAdmin(
-
                     sumarDiasAdmin(
                         lunes,
                         dia
                     )
-
                 );
 
 
-            reservasPorDia.push(
+            reservasPendientes.push(
 
                 obtenerReservasCelda(
                     fecha,
@@ -4807,177 +5066,142 @@ async function descargarTablaPDF() {
                 )
 
             );
+
         }
 
 
+
         // =================================================
-        // ALTURAS DE CADA DÍA
+        // ¿EL TURNO TIENE RESERVAS?
         // =================================================
 
-        const alturasCeldas =
-            reservasPorDia.map(
+        const tieneReservas =
+            reservasPendientes.some(
                 reservas =>
-
-                    calcularAlturaCelda(
-                        reservas
-                    )
+                    reservas.length > 0
             );
 
 
-        // =================================================
-        // ALTURA DE LA FILA COMPLETA
-        // =================================================
-
-        const altoFila =
-            Math.max(
-                22,
-                ...alturasCeldas
-            );
-
-
-        // =================================================
-        // ¿CABE COMPLETA?
-        //
-        // Si no cabe, pasa TODO EL HORARIO
-        // a una página nueva.
-        // =================================================
+        /*
+         * Si no hay ninguna reserva
+         * para este turno, imprimimos
+         * la fila LIBRE normalmente.
+         */
 
         if (
-            y +
-            altoFila >
-            limiteInferior
+            !tieneReservas
         ) {
 
-            y =
-                nuevaPagina();
-        }
+            const altoFila =
+                22;
 
 
-        // =================================================
-        // CELDA DE HORARIO
-        // =================================================
+            /*
+             * Si no cabe la fila,
+             * primero nueva página.
+             */
 
-        doc.setDrawColor(
-            120
-        );
+            if (
+                y +
+                altoFila >
+                limiteInferior
+            ) {
 
+                y =
+                    nuevaPagina();
 
-        doc.setLineWidth(
-            0.25
-        );
-
-
-        doc.rect(
-
-            margenIzquierdo,
-
-            y,
-
-            anchoHorario,
-
-            altoFila
-
-        );
-
-
-        doc.setFont(
-            "helvetica",
-            "bold"
-        );
-
-
-        doc.setFontSize(
-            9
-        );
-
-
-        const horarioVisible =
-
-            horario ===
-                "09:00-12:00"
-
-                ? "09:00\n12:00"
-
-                :
-
-            horario ===
-                "14:00-17:00"
-
-                ? "14:00\n17:00"
-
-                :
-
-                "19:00\n21:30";
-
-
-        doc.text(
-
-            horarioVisible,
-
-            margenIzquierdo +
-            anchoHorario / 2,
-
-            y +
-            altoFila / 2 -
-            2,
-
-            {
-                align:
-                    "center"
             }
 
-        );
 
+            // ---------------------------------------------
+            // HORARIO
+            // ---------------------------------------------
 
-        // =================================================
-        // CINCO DÍAS
-        // =================================================
-
-        for (
-            let dia = 0;
-            dia < 5;
-            dia++
-        ) {
-
-            const x =
-
-                margenIzquierdo +
-                anchoHorario +
-                dia *
-                anchoDia;
-
-
-            // =============================================
-            // CELDA GENERAL
-            // =============================================
-
-            doc.rect(
-
-                x,
-
-                y,
-
-                anchoDia,
-
-                altoFila
-
+            doc.setDrawColor(
+                120
             );
 
 
-            const reservas =
-                reservasPorDia[
-                    dia
-                ];
+            doc.setLineWidth(
+                0.25
+            );
 
 
-            // =============================================
-            // LIBRE
-            // =============================================
+            doc.rect(
+                margenIzquierdo,
+                y,
+                anchoHorario,
+                altoFila
+            );
 
-            if (
-                reservas.length ===
-                0
+
+            doc.setFont(
+                "helvetica",
+                "bold"
+            );
+
+
+            doc.setFontSize(
+                9
+            );
+
+
+            const horarioVisible =
+                horario ===
+                    "09:00-12:00"
+
+                    ? "09:00\n12:00"
+
+                    :
+
+                horario ===
+                    "14:00-17:00"
+
+                    ? "14:00\n17:00"
+
+                    :
+
+                    "19:00\n21:30";
+
+
+            doc.text(
+                horarioVisible,
+                margenIzquierdo +
+                    anchoHorario / 2,
+                y +
+                    altoFila / 2 -
+                    2,
+                {
+                    align:
+                        "center"
+                }
+            );
+
+
+            // ---------------------------------------------
+            // DÍAS
+            // ---------------------------------------------
+
+            for (
+                let dia = 0;
+                dia < 5;
+                dia++
             ) {
+
+                const x =
+                    margenIzquierdo +
+                    anchoHorario +
+                    dia *
+                    anchoDia;
+
+
+                doc.rect(
+                    x,
+                    y,
+                    anchoDia,
+                    altoFila
+                );
+
 
                 doc.setFont(
                     "helvetica",
@@ -4991,100 +5215,689 @@ async function descargarTablaPDF() {
 
 
                 doc.text(
-
                     "LIBRE",
-
                     x +
-                    anchoDia / 2,
-
-                    y +
-                    9,
-
+                        anchoDia / 2,
+                    y + 9,
                     {
                         align:
                             "center"
                     }
-
                 );
 
-
-                continue;
             }
 
 
-            // =============================================
-            // RESERVAS
-            // =============================================
-
-            let reservaY =
-                y +
-                paddingCelda;
+            y +=
+                altoFila +
+                2;
 
 
-            reservas.forEach(
-                reserva => {
-
-                    const anchoReserva =
-
-                        anchoDia -
-                        paddingCelda * 2;
-
-
-                    const altoReserva =
-
-                        calcularAlturaReservaPDF(
-
-                            doc,
-
-                            reserva,
-
-                            anchoReserva
-
-                        );
-
-
-                    dibujarReservaPDF(
-
-                        doc,
-
-                        reserva,
-
-                        x +
-                        paddingCelda,
-
-                        reservaY,
-
-                        anchoReserva,
-
-                        altoReserva
-
-                    );
-
-
-                    reservaY +=
-
-                        altoReserva +
-                        espacioEntreReservas;
-
-                }
-            );
+            continue;
 
         }
 
 
+
         // =================================================
-        // SIGUIENTE HORARIO
+        // MIENTRAS EXISTAN RESERVAS PENDIENTES
+        // DEL MISMO TURNO, NO PASAMOS AL SIGUIENTE.
         // =================================================
 
-        y +=
-            altoFila;
+        let quedanReservas =
+            true;
 
 
-        // Pequeña separación visual
+        while (
+            quedanReservas
+        ) {
 
-        y +=
-            2;
+
+            // =============================================
+            // RESERVAS QUE ENTRARÁN EN ESTA PÁGINA
+            // =============================================
+
+            const reservasPagina =
+                [
+                    [],
+                    [],
+                    [],
+                    [],
+                    []
+                ];
+
+
+
+            // =============================================
+            // ALTURA DISPONIBLE
+            // =============================================
+
+            const espacioDisponible =
+                limiteInferior -
+                y;
+
+
+
+            // =============================================
+            // ALTURA MÍNIMA DE FILA
+            // =============================================
+
+            const altoMinimoFila =
+                22;
+
+
+
+            /*
+             * Si ni siquiera cabe una fila
+             * mínima, primero creamos página.
+             */
+
+            if (
+                espacioDisponible <
+                altoMinimoFila
+            ) {
+
+                y =
+                    nuevaPagina();
+
+                continue;
+
+            }
+
+
+
+            // =============================================
+            // AGREGAR RESERVAS POR DÍA
+            //
+            // Cada reserva se comprueba individualmente.
+            // =============================================
+
+            for (
+                let dia = 0;
+                dia < 5;
+                dia++
+            ) {
+
+                const pendientes =
+                    reservasPendientes[
+                        dia
+                    ];
+
+
+                for (
+                    let indice = 0;
+                    indice < pendientes.length;
+                    indice++
+                ) {
+
+                    const reserva =
+                        pendientes[
+                            indice
+                        ];
+
+
+                    const prueba =
+                        [
+                            ...reservasPagina[
+                                dia
+                            ],
+                            reserva
+                        ];
+
+
+                    // -------------------------------------
+                    // CALCULAR ALTURA DE ESTE DÍA
+                    // -------------------------------------
+
+                    let alturaDia =
+                        paddingCelda;
+
+
+                    prueba.forEach(
+                        (
+                            reservaDia,
+                            indiceReserva
+                        ) => {
+
+                            alturaDia +=
+                                alturaReserva(
+                                    reservaDia
+                                );
+
+
+                            if (
+                                indiceReserva <
+                                prueba.length - 1
+                            ) {
+
+                                alturaDia +=
+                                    espacioEntreReservas;
+
+                            }
+
+                        }
+                    );
+
+
+                    alturaDia +=
+                        paddingCelda;
+
+
+
+                    // -------------------------------------
+                    // ALTURA DE LA FILA COMPLETA
+                    // -------------------------------------
+
+                    const alturas =
+                        [];
+
+
+                    for (
+                        let otroDia = 0;
+                        otroDia < 5;
+                        otroDia++
+                    ) {
+
+                        let reservasParaCalculo;
+
+
+                        if (
+                            otroDia === dia
+                        ) {
+
+                            reservasParaCalculo =
+                                prueba;
+
+                        } else {
+
+                            reservasParaCalculo =
+                                reservasPagina[
+                                    otroDia
+                                ];
+
+                        }
+
+
+                        if (
+                            reservasParaCalculo.length ===
+                            0
+                        ) {
+
+                            alturas.push(
+                                18
+                            );
+
+                            continue;
+
+                        }
+
+
+                        let altura =
+                            paddingCelda;
+
+
+                        reservasParaCalculo.forEach(
+                            (
+                                reservaDia,
+                                indiceReserva
+                            ) => {
+
+                                altura +=
+                                    alturaReserva(
+                                        reservaDia
+                                    );
+
+
+                                if (
+                                    indiceReserva <
+                                    reservasParaCalculo.length - 1
+                                ) {
+
+                                    altura +=
+                                        espacioEntreReservas;
+
+                                }
+
+                            }
+                        );
+
+
+                        altura +=
+                            paddingCelda;
+
+
+                        alturas.push(
+                            altura
+                        );
+
+                    }
+
+
+                    const altoFilaPrueba =
+                        Math.max(
+                            22,
+                            ...alturas
+                        );
+
+
+
+                    // -------------------------------------
+                    // COMPROBAR MARGEN INFERIOR
+                    // -------------------------------------
+
+                    if (
+                        y +
+                        altoFilaPrueba
+                        <=
+                        limiteInferior
+                    ) {
+
+                        /*
+                         * La reserva completa cabe.
+                         * La agregamos.
+                         */
+
+                        reservasPagina[
+                            dia
+                        ].push(
+                            reserva
+                        );
+
+                    } else {
+
+                        /*
+                         * Ya no cabe.
+                         *
+                         * IMPORTANTE:
+                         * NO dibujamos la reserva.
+                         * Queda pendiente para la
+                         * siguiente página.
+                         */
+
+                        break;
+
+                    }
+
+                }
+
+            }
+
+
+
+            // =================================================
+            // COMPROBAR SI SE PUDO METER ALGO
+            // =================================================
+
+            const seMetioAlgunaReserva =
+                reservasPagina.some(
+                    reservas =>
+                        reservas.length > 0
+                );
+
+
+            /*
+             * Si no entró ninguna reserva,
+             * significa que la página actual
+             * no tiene espacio suficiente.
+             */
+
+            if (
+                !seMetioAlgunaReserva
+            ) {
+
+                y =
+                    nuevaPagina();
+
+                continue;
+
+            }
+
+
+
+            // =================================================
+            // CALCULAR ALTURA DEFINITIVA DE ESTA PÁGINA
+            // =================================================
+
+            const alturasPagina =
+                reservasPagina.map(
+                    reservas => {
+
+                        if (
+                            reservas.length ===
+                            0
+                        ) {
+
+                            return 18;
+
+                        }
+
+
+                        let altura =
+                            paddingCelda;
+
+
+                        reservas.forEach(
+                            (
+                                reserva,
+                                indiceReserva
+                            ) => {
+
+                                altura +=
+                                    alturaReserva(
+                                        reserva
+                                    );
+
+
+                                if (
+                                    indiceReserva <
+                                    reservas.length - 1
+                                ) {
+
+                                    altura +=
+                                        espacioEntreReservas;
+
+                                }
+
+                            }
+                        );
+
+
+                        altura +=
+                            paddingCelda;
+
+
+                        return altura;
+
+                    }
+                );
+
+
+            const altoFila =
+                Math.max(
+                    22,
+                    ...alturasPagina
+                );
+
+
+
+            // =================================================
+            // CELDA DE HORARIO
+            // =================================================
+
+            doc.setDrawColor(
+                120
+            );
+
+
+            doc.setLineWidth(
+                0.25
+            );
+
+
+            doc.rect(
+                margenIzquierdo,
+                y,
+                anchoHorario,
+                altoFila
+            );
+
+
+            doc.setFont(
+                "helvetica",
+                "bold"
+            );
+
+
+            doc.setFontSize(
+                9
+            );
+
+
+            const horarioVisible =
+                horario ===
+                    "09:00-12:00"
+
+                    ? "09:00\n12:00"
+
+                    :
+
+                horario ===
+                    "14:00-17:00"
+
+                    ? "14:00\n17:00"
+
+                    :
+
+                    "19:00\n21:30";
+
+
+            doc.text(
+                horarioVisible,
+                margenIzquierdo +
+                    anchoHorario / 2,
+                y +
+                    altoFila / 2 -
+                    2,
+                {
+                    align:
+                        "center"
+                }
+            );
+
+
+
+            // =================================================
+            // CINCO DÍAS
+            // =================================================
+
+            for (
+                let dia = 0;
+                dia < 5;
+                dia++
+            ) {
+
+                const x =
+                    margenIzquierdo +
+                    anchoHorario +
+                    dia *
+                    anchoDia;
+
+
+                // ---------------------------------------------
+                // CELDA
+                // ---------------------------------------------
+
+                doc.rect(
+                    x,
+                    y,
+                    anchoDia,
+                    altoFila
+                );
+
+
+                const reservas =
+                    reservasPagina[
+                        dia
+                    ];
+
+
+
+                // ---------------------------------------------
+                // LIBRE / SIN RESERVAS EN ESTA PÁGINA
+                // ---------------------------------------------
+
+                if (
+                    reservas.length ===
+                    0
+                ) {
+
+                    /*
+                     * Puede estar libre o simplemente
+                     * no tener reservas pendientes
+                     * en esta página.
+                     */
+
+                    if (
+                        reservasPendientes[
+                            dia
+                        ].length ===
+                        0
+                    ) {
+
+                        doc.setFont(
+                            "helvetica",
+                            "normal"
+                        );
+
+
+                        doc.setFontSize(
+                            8
+                        );
+
+
+                        doc.text(
+                            "LIBRE",
+                            x +
+                                anchoDia / 2,
+                            y + 9,
+                            {
+                                align:
+                                    "center"
+                            }
+                        );
+
+                    }
+
+
+                    continue;
+
+                }
+
+
+
+                // ---------------------------------------------
+                // RESERVAS
+                // ---------------------------------------------
+
+                let reservaY =
+                    y +
+                    paddingCelda;
+
+
+                reservas.forEach(
+                    reserva => {
+
+                        const anchoReserva =
+                            anchoDia -
+                            paddingCelda * 2;
+
+
+                        const altoReserva =
+                            alturaReserva(
+                                reserva
+                            );
+
+
+                        dibujarReserva(
+                            reserva,
+                            x +
+                                paddingCelda,
+                            reservaY,
+                            anchoReserva,
+                            altoReserva
+                        );
+
+
+                        reservaY +=
+                            altoReserva +
+                            espacioEntreReservas;
+
+                    }
+                );
+
+            }
+
+
+
+            // =================================================
+            // ELIMINAR LAS RESERVAS YA IMPRESAS
+            // =================================================
+
+            for (
+                let dia = 0;
+                dia < 5;
+                dia++
+            ) {
+
+                const cantidadImpresiones =
+                    reservasPagina[
+                        dia
+                    ].length;
+
+
+                if (
+                    cantidadImpresiones >
+                    0
+                ) {
+
+                    reservasPendientes[
+                        dia
+                    ] =
+                        reservasPendientes[
+                            dia
+                        ].slice(
+                            cantidadImpresiones
+                        );
+
+                }
+
+            }
+
+
+
+            // =================================================
+            // VERIFICAR SI TERMINÓ EL TURNO
+            // =================================================
+
+            quedanReservas =
+                reservasPendientes.some(
+                    reservas =>
+                        reservas.length >
+                        0
+                );
+
+
+
+            // =================================================
+            // SI TODAVÍA QUEDAN RESERVAS
+            // DEL MISMO TURNO → NUEVA PÁGINA
+            // =================================================
+
+            if (
+                quedanReservas
+            ) {
+
+                y =
+                    nuevaPagina();
+
+            } else {
+
+                /*
+                 * Terminamos este turno.
+                 * El siguiente turno solamente
+                 * comenzará después de esta línea.
+                 */
+
+                y +=
+                    altoFila +
+                    2;
+
+            }
+
+        }
+
     }
+
 
 
     // =====================================================
@@ -5113,18 +5926,13 @@ async function descargarTablaPDF() {
 
 
         doc.line(
-
             margenIzquierdo,
-
             altoPagina -
-            12,
-
+                12,
             anchoPagina -
-            margenDerecho,
-
+                margenDerecho,
             altoPagina -
-            12
-
+                12
         );
 
 
@@ -5140,35 +5948,27 @@ async function descargarTablaPDF() {
 
 
         doc.text(
-
             "Sistema de Reserva de Maquetas · CETA",
-
             margenIzquierdo,
-
             altoPagina -
-            7
-
+                7
         );
 
 
         doc.text(
-
             `Página ${pagina} de ${numeroPaginas}`,
-
             anchoPagina -
-            margenDerecho,
-
+                margenDerecho,
             altoPagina -
-            7,
-
+                7,
             {
                 align:
                     "right"
             }
-
         );
 
     }
+
 
 
     // =====================================================
@@ -5176,7 +5976,6 @@ async function descargarTablaPDF() {
     // =====================================================
 
     const nombreArchivo =
-
         `reservas-ceta-${fechaLocalISOAdmin(
             lunes
         )}-${fechaLocalISOAdmin(
@@ -5187,8 +5986,8 @@ async function descargarTablaPDF() {
     doc.save(
         nombreArchivo
     );
-}
 
+}
 
 // =========================================================
 // BOTÓN DESCARGAR PDF
