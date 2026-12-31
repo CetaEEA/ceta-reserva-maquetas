@@ -1,0 +1,31 @@
+name: Mantener Supabase activo - Maquetas CETA
+
+on:
+  schedule:
+    - cron: '25 */8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Consultar base de datos Supabase
+        env:
+          SUPABASE_URL: "https://cystgztmeyinsvmkkbji.supabase.co"
+          SUPABASE_KEY: "sb_publishable_4n5HfbFA8otKAg_X3ic8ig_VZzCqgH1"
+
+        run: |
+          echo "Verificando Supabase - Maquetas CETA..."
+
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            "${SUPABASE_URL}/rest/v1/rpc/academic_keep_alive" \
+            -H "apikey: ${SUPABASE_KEY}"
+
+          echo ""
+          echo "Consulta completada correctamente."
